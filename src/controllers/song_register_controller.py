@@ -4,17 +4,24 @@ class SongRegisterController:
             self.__verify_songs_infos(new_song_informations)
             self.__verify_song(new_song_informations)
             self.__insert_song(new_song_informations)
-            self.__format_response(new_song_informations)
+
+            response = self.__format_response(new_song_informations)
+
+            return response
         except Exception as e:
-            self.__format_error_response(e)
+            return self.__format_error_response(e)
 
     def __verify_songs_infos(self, new_song_informations: dict) -> None:
         if len(new_song_informations["title"]) > 100:
             raise Exception("Titulo de musica com mais de 100 caracteres")
 
+        if not isinstance(new_song_informations["year"], int):
+            raise ValueError("O ano da musica deve ser um numero inteiro!")
+
         year = int(new_song_informations["year"])
+
         if year > 2026:
-            raise Exception("Ano de musica invalido!")
+            raise ValueError("Ano de musica invalido!")
 
     def __verify_song(self, new_song_informations: dict) -> None:
         pass
