@@ -5,13 +5,13 @@ from src.models.repositories.musics_repository import musics_repo
 
 
 class PlaylistCreatorController:
-    def create_playlist(self):
+    def create_playlist(self) -> dict:
         try:
             musics = self.__get_all_musics_and_verify()
             playlist = self.__create_playlist(musics)
             return self.__format_response(playlist)
         except Exception as e:
-            self.__format_error_response(e)
+            return self.__format_error_response(e)
 
     def __get_all_musics_and_verify(self) -> list[Music]:
         musics = musics_repo.get_all_songs()
